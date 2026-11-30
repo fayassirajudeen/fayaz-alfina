@@ -1037,6 +1037,47 @@
         }
 
 
+
+        /* =========================================
+           COUNTDOWN TO NIKAH
+           12 JUNE 2027 - 11:30 AM (KERALA TIME)
+        ========================================= */
+
+        const nikahDate = new Date("2027-06-12T11:30:00+05:30").getTime();
+
+        function updateCountdown() {
+
+            const now = Date.now();
+            const difference = nikahDate - now;
+
+            const daysElement = document.getElementById("days");
+            const hoursElement = document.getElementById("hours");
+            const minutesElement = document.getElementById("minutes");
+            const secondsElement = document.getElementById("seconds");
+
+            if (difference <= 0) {
+                daysElement.innerText = "00";
+                hoursElement.innerText = "00";
+                minutesElement.innerText = "00";
+                secondsElement.innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            daysElement.innerText = String(days).padStart(2, "0");
+            hoursElement.innerText = String(hours).padStart(2, "0");
+            minutesElement.innerText = String(minutes).padStart(2, "0");
+            secondsElement.innerText = String(seconds).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+
         /* =========================================
            SCROLL REVEAL
         ========================================= */
@@ -1325,6 +1366,57 @@
 
 
 
+
+
+    <!-- =========================================
+         COUNTDOWN TO NIKAH
+    ========================================= -->
+
+    <section class="countdown-section">
+
+        <div class="container reveal">
+
+            <p class="section-tag">
+                The Sacred Union
+            </p>
+
+            <h2 class="section-title">
+                Countdown To Nikah
+            </h2>
+
+            <div class="divider"></div>
+
+            <p class="event-time">
+                Saturday, 12 June 2027 · 11:30 AM
+            </p>
+
+            <div class="countdown-grid">
+
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
 
     <!-- =========================================
          WEDDING EVENTS
