@@ -8,8 +8,11 @@
 <meta name="theme-color" content="#5a070b">
 <meta property="og:title" content="Fayaz &amp; Alfina | Wedding Invitation">
 <meta property="og:description" content="12 &amp; 13 June 2027 · Kerala — You are lovingly invited.">
-<meta property="og:image" content="https://fayaz-alfina.vercel.app/nikah.jpg">
+<meta property="og:image" content="https://fayaz-alfina.vercel.app/wedding-preview.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -251,17 +254,20 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
 .udc-btn.s:hover{border-color:var(--gold);color:var(--sepia);background:var(--cream)}
 .udc-btn:focus-visible{outline:2px solid var(--sepia);outline-offset:3px}
 @media(max-width:600px){.udc-row{padding:20px;gap:14px}.udc-div{margin:0 20px}.udc-ico{width:44px;height:44px;font-size:18px}.udc-main{font-size:17px}.ev-num{font-size:52px}}
+
 /* Couple artwork below the existing logo */
 .hero-r{min-height:60vh}
 .hero-r .slide{inset: min(29%,260px) 0 24px;width:100%;height:calc(100% - min(29%,260px) - 24px);object-fit:contain;object-position:center center;mix-blend-mode:lighten}
 .hero-r::after{background:none}
 @media(max-width:768px){.hero{grid-template-rows: min(85svh,700px) auto}.hero-r{min-height:0}.hero-r .logo{width:min(36%,150px);top:12px}.hero-r .slide{inset: min(25%,150px) 0 18px;height:calc(100% - min(25%,150px) - 18px)}}
-</style>
+#langSwitch{position:fixed;top:12px;right:12px;z-index:99999;background:#5a070b;color:#ecdcae;border:1px solid #c9a45c;padding:8px 12px;cursor:pointer}html[lang=ml] body,html[lang=ml] h2,html[lang=ml] .label{font-family:'Noto Sans Malayalam',sans-serif;letter-spacing:normal}.moments{background:var(--cream);padding:65px 20px}.moment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:25px}.moment-grid button{border:1px solid #c9a45c;background:none;padding:5px;cursor:pointer}.moment-grid img{width:100%;height:240px;object-fit:cover;display:block}#photoView{background:#5a070b;color:white;border:1px solid #c9a45c;margin:auto;padding:12px;max-width:95vw}#photoView img{display:block;max-width:85vw;max-height:75vh;margin:auto}#photoView::backdrop{background:#000c}.reply-note{border-left:2px solid #c9a45c;padding:10px;margin-top:12px;white-space:pre-wrap}.share-actions{margin-top:25px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.save .share-actions .btn{color:#ecdcae;border-color:#c9a45c}</style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 </head>
 <body class="locked">
 
+<button id="langSwitch" type="button">EN / മലയാളം</button>
 <div id="opening">
   <svg class="lantern a" viewBox="0 0 60 170" aria-hidden="true"><g fill="none" stroke="#c9a45c" stroke-width="1.3"><path d="M30 0v44"/><path d="M22 48h16l5 9H17z" fill="#c9a45c"/><path d="M17 57h26l9 24-9 44H17L8 81z" fill="rgba(236,220,174,.1)"/><path d="M30 57v68M8 81h44" stroke-opacity=".5"/><path d="M17 125h26l-5 9H22z" fill="#c9a45c"/><circle cx="30" cy="92" r="9" fill="#f0c96a" fill-opacity=".5" stroke="none"/></g></svg>
   <svg class="lantern b" viewBox="0 0 60 170" aria-hidden="true"><use href="#none"/><g fill="none" stroke="#c9a45c" stroke-width="1.3"><path d="M30 0v44"/><path d="M22 48h16l5 9H17z" fill="#c9a45c"/><path d="M17 57h26l9 24-9 44H17L8 81z" fill="rgba(236,220,174,.1)"/><path d="M30 57v68M8 81h44" stroke-opacity=".5"/><path d="M17 125h26l-5 9H22z" fill="#c9a45c"/><circle cx="30" cy="92" r="9" fill="#f0c96a" fill-opacity=".5" stroke="none"/></g></svg>
@@ -295,9 +301,8 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
   <div class="hero-r" id="gallery">
     <!-- Add up to 3 photos named couple.jpg, couple2.jpg, couple3.jpg next to this file. Missing ones are skipped. -->
     <img class="slide" src="couple.jpg" alt="Fayaz &amp; Alfina">
-    <img class="slide" src="couple-art.webp" alt="Fayaz &amp; Alfina">
-    <img class="slide" src="couple2.jpg" alt="Fayaz &amp; Alfina">
-    <img class="slide" src="couple3.jpg" alt="Fayaz &amp; Alfina">
+
+
     <img class="logo" src="logo.svg" alt="" onerror="this.remove()">
     <div class="dots" id="dots"></div>
   </div>
@@ -414,6 +419,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
   </div>
 </section>
 
+<section class="moments" id="moments" hidden><div class="wrap center"><p class="label">Our memories</p><h2>Our moments</h2><div class="rule"></div><div class="moment-grid" id="momentGrid"></div></div></section><dialog id="photoView"><button class="btn" type="button" onclick="this.parentElement.close()">Close</button><img alt="Couple photograph"></dialog>
 <section class="wishes" id="wishes">
   <div class="wrap center reveal">
     <p class="kick ar" lang="ar">التهاني</p>
@@ -427,7 +433,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
       <button class="btn p" type="button" id="wSend">Send wishes</button>
     </div>
     <div class="wall">
-      <p class="wcount" id="wCount" style="display:none"></p>
+      <button class="btn" id="adminLogin" type="button">Couple login</button><p class="wcount" id="wCount" style="display:none"></p>
       <div class="wgrid" id="wGrid"></div>
       <div class="btns"><button class="btn" type="button" id="wMore" style="display:none">Load more wishes</button></div>
     </div>
@@ -447,7 +453,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
     <p class="intro" style="margin-top:6px;font-style:italic">May Allah bless you both, shower His blessings upon you, and unite you in goodness.</p>
   </div>
 </section>
-<section class="contact" id="contact">
+<section class="moments center" id="sharing"><div class="wrap"><h2>Share this invitation</h2><div class="share-actions"><button class="btn p" id="shareInvite">Share invitation</button><a class="btn" href="https://wa.me/?text=Fayaz%20%26%20Alfina%20Wedding%20https%3A%2F%2Ffayaz-alfina.vercel.app%2F" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn" id="copyInvite">Copy link</button><a class="btn" href="wedding-card.jpg" download>Save wedding card</a></div></div></section><section class="contact" id="contact">
   <div class="wrap center reveal">
     <p class="kick ar" lang="ar">تواصل</p>
     <p class="label">Get in touch</p>
@@ -491,17 +497,6 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
 
 <script>
 (function(){
-  // always start at the very top, never at a restored/middle position
-  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
-  function toTop(){
-    var de=document.documentElement, old=de.style.scrollBehavior;
-    de.style.scrollBehavior='auto';
-    window.scrollTo(0,0); de.scrollTop=0; document.body.scrollTop=0;
-    de.style.scrollBehavior=old;
-  }
-  toTop();
-  window.addEventListener('load', toTop);
-  window.addEventListener('pageshow', function(){ if(document.body.classList.contains('locked')) toTop(); });
   var WA = '971566301609';
   function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},3200); }
   var rsvp = 'Assalamu Alaikum, I would like to RSVP for the wedding of Fayaz & Alfina.\nName:\nNumber of guests:\nAttending: Nikah (12 June) / Farah (13 June)';
@@ -538,7 +533,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
         lsSet('liked_'+w.k,'1'); h.classList.add('liked');
         wishRef.child(w.k).child('likes').transaction(function(x){ return (x||0)+1; });
       };
-      c.append(n,m,h); grid.appendChild(c);
+      c.append(n,m,h); var reply=document.createElement('div'); reply.className='reply-note'; reply.hidden=true; c.appendChild(reply); firebase.database().ref('coupleReplies/'+w.k).once('value').then(function(s){if(s.exists()){reply.hidden=false;reply.textContent='Fayaz & Alfina: '+s.val();}}).catch(function(){}); if(window.coupleAdmin){var b=document.createElement('button');b.className='btn';b.textContent='Reply';b.onclick=async function(){var msg=prompt('Your reply');if(msg&&msg.trim()){try{await firebase.database().ref('coupleReplies/'+w.k).set(msg.trim().slice(0,400));render();}catch(e){toast('Reply denied. Check Firebase rules.');}}};c.appendChild(b);} grid.appendChild(c);
     });
     more.style.display=wishes.length>shown?'':'none';
   }
@@ -547,6 +542,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
     if(typeof firebase==='undefined' || !firebase.database){ setTimeout(initWall,300); return; }
     if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     wishRef=firebase.database().ref('wishes');
+    if(firebase.auth){firebase.auth().onAuthStateChanged(function(u){window.coupleAdmin=!!u;document.getElementById('adminLogin').textContent=u?'Sign out':'Couple login';render();});document.getElementById('adminLogin').onclick=async function(){try{if(firebase.auth().currentUser){await firebase.auth().signOut();return;}var email=prompt('Admin email');if(!email)return;var password=prompt('Admin password');if(password)await firebase.auth().signInWithEmailAndPassword(email,password);}catch(e){toast('Login failed. Check Firebase setup.');}};}
     wishRef.limitToLast(200).on('value', function(snap){
       wishes=[]; snap.forEach(function(ch){ var v=ch.val()||{}; v.k=ch.key; wishes.unshift(v); });
       render();
@@ -570,9 +566,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
   var body=document.body, op=document.getElementById('opening'), bgm=document.getElementById('bgm'), mb=document.getElementById('music'), playing=false;
   function setMusic(on){ playing=on; mb.classList.toggle('off',!on); }
   document.getElementById('openBtn').addEventListener('click', function(){
-    toTop();
     op.classList.add('gone'); body.classList.remove('locked'); body.classList.add('open');
-    toTop(); requestAnimationFrame(toTop); setTimeout(toTop,60);
     bgm.volume=.6;
     bgm.play().then(function(){ mb.style.display='flex'; setMusic(true); }).catch(function(){});
   });
@@ -589,7 +583,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
     cur=0; restart();
   }
   function show(i){ slides[cur].classList.remove('on'); if(dots.children[cur])dots.children[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on'); if(dots.children[cur])dots.children[cur].classList.add('on'); }
-  function restart(){ clearInterval(timer); if(slides.length>1) timer=setInterval(function(){show((cur+1)%slides.length)},5000); }
+  function restart(){ clearInterval(timer); if(slides.length>1) timer=setInterval(function(){show((cur+1)%slides.length)},4500); }
   var pending=slides.length;
   slides.forEach(function(s){
     function done(){ if(--pending===0) build(); }
@@ -604,7 +598,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
   function pad(n){return String(n).padStart(2,'0')}
   function tick(){
     var ms=target-new Date();
-    if(ms<=0){ document.getElementById('countdown').style.display='none'; clearInterval(t); return; }
+    if(ms<=0){ ms=-ms; var label=document.querySelector('#countdown .label'); label.textContent=document.documentElement.lang==='ml'?'ഒരുമിച്ചുള്ള യാത്ര':'Together for…'; }
     ids[0].textContent=pad(Math.floor(ms/864e5)); ids[1].textContent=pad(Math.floor(ms%864e5/36e5));
     ids[2].textContent=pad(Math.floor(ms%36e5/6e4)); ids[3].textContent=pad(Math.floor(ms%6e4/1e3));
   }
@@ -615,5 +609,9 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 })();
 </script>
-</body>
+<script>
+const dictionary={"Open Invitation": "ക്ഷണക്കത്ത് തുറക്കുക", "TAP TO OPEN": "തുറക്കാൻ അമർത്തുക", "With the blessings of Allah": "അല്ലാഹുവിന്റെ അനുഗ്രഹത്താൽ", "Days": "ദിവസങ്ങൾ", "Month": "മാസം", "Year": "വർഷം", "Hours": "മണിക്കൂർ", "Mins": "മിനിറ്റ്", "Secs": "സെക്കൻഡ്", "Counting down to our Nikah": "നിക്കാഹിനായി കാത്തിരിക്കുന്നു", "Celebrate with us": "ഞങ്ങളോടൊപ്പം ആഘോഷിക്കൂ", "Our special days": "ഞങ്ങളുടെ വിശേഷ ദിവസങ്ങൾ", "With the blessings of Allah Almighty and together with our beloved families, we joyfully invite you to celebrate the beginning of our beautiful journey together.": "അല്ലാഹുവിന്റെ അനുഗ്രഹത്താലും പ്രിയപ്പെട്ട കുടുംബങ്ങളോടൊപ്പവും ഞങ്ങളുടെ മനോഹരമായ ജീവിതയാത്രയുടെ തുടക്കം ആഘോഷിക്കാൻ നിങ്ങളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.", "TIME": "സമയം", "VENUE": "വേദി", "Saturday · 12 June 2027": "ശനി · 12 ജൂൺ 2027", "Sunday · 13 June 2027": "ഞായർ · 13 ജൂൺ 2027", "Saturday, 12 June 2027": "ശനി, 12 ജൂൺ 2027", "Sunday, 13 June 2027": "ഞായർ, 13 ജൂൺ 2027", "Dress code": "വസ്ത്രധാരണം", "Kindly grace us in warm brown and soft beige tones.": "ബ്രൗൺ, ബേജ് നിറങ്ങളിലുള്ള വസ്ത്രങ്ങൾ ധരിച്ച് എത്തണമെന്ന് അഭ്യർത്ഥിക്കുന്നു.", "Two families, one journey": "രണ്ട് കുടുംബങ്ങൾ, ഒരു യാത്ര", "With the blessings of our families": "കുടുംബങ്ങളുടെ അനുഗ്രഹത്തോടെ", "Groom": "വരൻ", "Bride": "വധു", "Son of": "മകൻ", "Daughter of": "മകൾ", "Best compliments from": "സ്നേഹാശംസകളോടെ", "Your blessings": "നിങ്ങളുടെ അനുഗ്രഹങ്ങൾ", "Send your heartfelt wishes": "ഹൃദയം നിറഞ്ഞ ആശംസകൾ അറിയിക്കൂ", "Leave a blessing for us. Everyone who visits can read it.": "ഞങ്ങൾക്കായി ആശംസകൾ എഴുതൂ. എല്ലാവർക്കും അത് വായിക്കാം.", "Send wishes": "ആശംസകൾ അയയ്ക്കുക", "Load more wishes": "കൂടുതൽ ആശംസകൾ", "Save the dates": "തീയതികൾ ഓർക്കുക", "Get in touch": "ബന്ധപ്പെടുക", "For any assistance": "സഹായത്തിന്", "Call us": "വിളിക്കുക", "Call": "വിളിക്കുക", "Our memories": "ഞങ്ങളുടെ ഓർമ്മകൾ", "Our moments": "ഞങ്ങളുടെ നിമിഷങ്ങൾ", "Share this invitation": "ക്ഷണക്കത്ത് പങ്കിടുക", "Share invitation": "പങ്കിടുക", "Share on WhatsApp": "വാട്സ്ആപ്പിൽ പങ്കിടുക", "Copy link": "ലിങ്ക് പകർത്തുക", "Save wedding card": "ക്ഷണക്കത്ത് സേവ് ചെയ്യുക", "Together for…": "ഒരുമിച്ചുള്ള യാത്ര", "Your name": "നിങ്ങളുടെ പേര്", "Write your wishes for Fayaz & Alfina…": "ഫയാസിനും അൽഫിനയ്ക്കും ആശംസകൾ എഴുതൂ…", "Add to calendar": "കലണ്ടറിൽ ചേർക്കുക", "Get directions": "വഴി കാണുക", "RSVP on WhatsApp": "വാട്സ്ആപ്പിൽ സാന്നിധ്യം അറിയിക്കുക"};const textNodes=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(n.parentElement.closest('script,style,svg'))continue;const k=n.nodeValue.trim();if(dictionary[k])textNodes.push([n,n.nodeValue,dictionary[k]]);else if(k.includes('Add to calendar')||k.includes('Get directions'))textNodes.push([n,n.nodeValue,k.includes('Add to calendar')?'📅 '+dictionary['Add to calendar']:'📍 '+dictionary['Get directions']]);}const placeholders=[...document.querySelectorAll('[placeholder]')].map(e=>[e,e.placeholder]);function language(ml){document.documentElement.lang=ml?'ml':'en';textNodes.forEach(([n,en,tr])=>n.nodeValue=ml?tr:en);placeholders.forEach(([e,en])=>e.placeholder=ml?(dictionary[en]||en):en);try{localStorage.setItem('weddingLang',ml?'ml':'en')}catch(e){}}document.getElementById('langSwitch').onclick=()=>language(document.documentElement.lang!=='ml');try{language(localStorage.getItem('weddingLang')==='ml')}catch(e){};
+const inviteURL='https://fayaz-alfina.vercel.app/';document.getElementById('shareInvite').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Fayaz & Alfina',text:'You are lovingly invited · 12 & 13 June 2027',url:inviteURL});}catch(e){if(e.name!=='AbortError')location.href='https://wa.me/?text='+encodeURIComponent(inviteURL);}}else location.href='https://wa.me/?text='+encodeURIComponent(inviteURL);};document.getElementById('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText(inviteURL);alert('Invitation link copied');}catch(e){prompt('Copy invitation link',inviteURL);}};
+for(let i=1;i<=9;i++){const img=new Image();img.alt='Our moment '+i;img.onload=()=>{const b=document.createElement('button');b.type='button';b.append(img);b.onclick=()=>{const d=document.getElementById('photoView');d.querySelector('img').src=img.src;d.showModal();};document.getElementById('momentGrid').append(b);document.getElementById('moments').hidden=false;};img.src='gallery'+i+'.jpg';}
+</script></body>
 </html>
