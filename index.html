@@ -263,7 +263,6 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
 #langSwitch{position:fixed;top:12px;right:12px;z-index:99999;background:#5a070b;color:#ecdcae;border:1px solid #c9a45c;padding:8px 12px;cursor:pointer}html[lang=ml] body,html[lang=ml] h2,html[lang=ml] .label{font-family:'Noto Sans Malayalam',sans-serif;letter-spacing:normal}.moments{background:var(--cream);padding:65px 20px}.moment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:25px}.moment-grid button{border:1px solid #c9a45c;background:none;padding:5px;cursor:pointer}.moment-grid img{width:100%;height:240px;object-fit:cover;display:block}#photoView{background:#5a070b;color:white;border:1px solid #c9a45c;margin:auto;padding:12px;max-width:95vw}#photoView img{display:block;max-width:85vw;max-height:75vh;margin:auto}#photoView::backdrop{background:#000c}.reply-note{border-left:2px solid #c9a45c;padding:10px;margin-top:12px;white-space:pre-wrap}.share-actions{margin-top:25px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.save .share-actions .btn{color:#ecdcae;border-color:#c9a45c}</style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 </head>
 <body class="locked">
 
@@ -433,7 +432,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
       <button class="btn p" type="button" id="wSend">Send wishes</button>
     </div>
     <div class="wall">
-      <button class="btn" id="adminLogin" type="button">Couple login</button><p class="wcount" id="wCount" style="display:none"></p>
+      <p class="wcount" id="wCount" style="display:none"></p>
       <div class="wgrid" id="wGrid"></div>
       <div class="btns"><button class="btn" type="button" id="wMore" style="display:none">Load more wishes</button></div>
     </div>
@@ -533,7 +532,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
         lsSet('liked_'+w.k,'1'); h.classList.add('liked');
         wishRef.child(w.k).child('likes').transaction(function(x){ return (x||0)+1; });
       };
-      c.append(n,m,h); var reply=document.createElement('div'); reply.className='reply-note'; reply.hidden=true; c.appendChild(reply); firebase.database().ref('coupleReplies/'+w.k).once('value').then(function(s){if(s.exists()){reply.hidden=false;reply.textContent='Fayaz & Alfina: '+s.val();}}).catch(function(){}); if(window.coupleAdmin){var b=document.createElement('button');b.className='btn';b.textContent='Reply';b.onclick=async function(){var msg=prompt('Your reply');if(msg&&msg.trim()){try{await firebase.database().ref('coupleReplies/'+w.k).set(msg.trim().slice(0,400));render();}catch(e){toast('Reply denied. Check Firebase rules.');}}};c.appendChild(b);} grid.appendChild(c);
+      c.append(n,m,h); var reply=document.createElement('div'); reply.className='reply-note'; reply.hidden=true; c.appendChild(reply); firebase.database().ref('coupleReplies/'+w.k).once('value').then(function(s){if(s.exists()){reply.hidden=false;reply.textContent='Fayaz & Alfina: '+s.val();}}).catch(function(){}); grid.appendChild(c);
     });
     more.style.display=wishes.length>shown?'':'none';
   }
@@ -542,7 +541,6 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
     if(typeof firebase==='undefined' || !firebase.database){ setTimeout(initWall,300); return; }
     if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     wishRef=firebase.database().ref('wishes');
-    if(firebase.auth){firebase.auth().onAuthStateChanged(function(u){window.coupleAdmin=!!u;document.getElementById('adminLogin').textContent=u?'Sign out':'Couple login';render();});document.getElementById('adminLogin').onclick=async function(){try{if(firebase.auth().currentUser){await firebase.auth().signOut();return;}var email=prompt('Admin email');if(!email)return;var password=prompt('Admin password');if(password)await firebase.auth().signInWithEmailAndPassword(email,password);}catch(e){toast('Login failed. Check Firebase setup.');}};}
     wishRef.limitToLast(200).on('value', function(snap){
       wishes=[]; snap.forEach(function(ch){ var v=ch.val()||{}; v.k=ch.key; wishes.unshift(v); });
       render();
