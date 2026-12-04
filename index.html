@@ -257,7 +257,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
 
 /* Couple artwork below the existing logo */
 .hero-r{min-height:60vh}
-.hero-r .slide{inset: min(29%,260px) 0 24px;width:100%;height:calc(100% - min(29%,260px) - 24px);object-fit:contain;object-position:center center;mix-blend-mode:normal}
+.hero-r .slide{inset: min(29%,260px) 0 24px;width:100%;height:calc(100% - min(29%,260px) - 24px);object-fit:contain;object-position:center center;mix-blend-mode:lighten}
 .hero-r::after{background:none}
 @media(max-width:768px){.hero{grid-template-rows: min(85svh,700px) auto}.hero-r{min-height:0}.hero-r .logo{width:min(36%,150px);top:12px}.hero-r .slide{inset: min(25%,150px) 0 18px;height:calc(100% - min(25%,150px) - 18px)}}
 #langSwitch{position:fixed;top:12px;right:12px;z-index:99999;background:#5a070b;color:#ecdcae;border:1px solid #c9a45c;padding:8px 12px;cursor:pointer}html[lang=ml] body,html[lang=ml] h2,html[lang=ml] .label{font-family:'Noto Sans Malayalam',sans-serif;letter-spacing:normal}.moments{background:var(--cream);padding:65px 20px}.moment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:25px}.moment-grid button{border:1px solid #c9a45c;background:none;padding:5px;cursor:pointer}.moment-grid img{width:100%;height:240px;object-fit:cover;display:block}#photoView{background:#5a070b;color:white;border:1px solid #c9a45c;margin:auto;padding:12px;max-width:95vw}#photoView img{display:block;max-width:85vw;max-height:75vh;margin:auto}#photoView::backdrop{background:#000c}.reply-note{border-left:2px solid #c9a45c;padding:10px;margin-top:12px;white-space:pre-wrap}.share-actions{margin-top:25px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.save .share-actions .btn{color:#ecdcae;border-color:#c9a45c}</style>
@@ -300,10 +300,9 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
   <div class="hero-r" id="gallery">
     <!-- Add up to 3 photos named couple.jpg, couple2.jpg, couple3.jpg next to this file. Missing ones are skipped. -->
     <img class="slide" src="couple.jpg" alt="Fayaz &amp; Alfina">
-    <img class="slide" src="couple2.jpg" alt="Fayaz &amp; Alfina — photo 2">
-    <img class="slide" src="couple3.jpg" alt="Fayaz &amp; Alfina — photo 3">
-
-
+    <img class="slide" src="couple-art.webp" alt="Fayaz &amp; Alfina">
+    <img class="slide" src="couple2.jpg" alt="Fayaz &amp; Alfina">
+    <img class="slide" src="couple3.jpg" alt="Fayaz &amp; Alfina">
     <img class="logo" src="logo.svg" alt="" onerror="this.remove()">
     <div class="dots" id="dots"></div>
   </div>
@@ -583,10 +582,11 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
     cur=0; restart();
   }
   function show(i){ slides[cur].classList.remove('on'); if(dots.children[cur])dots.children[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on'); if(dots.children[cur])dots.children[cur].classList.add('on'); }
-  function restart(){ clearInterval(timer); if(slides.length>1) timer=setInterval(function(){show((cur+1)%slides.length)},4500); }
+  function restart(){ clearInterval(timer); if(slides.length>1) timer=setInterval(function(){show((cur+1)%slides.length)},5000); }
   var pending=slides.length;
   slides.forEach(function(s){
-    function done(){ if(--pending===0) build(); }
+    var settled=false;
+    function done(){ if(settled)return; settled=true; if(--pending===0) build(); }
     s.addEventListener('error', function(){ s.remove(); done(); });
     s.addEventListener('load', done);
     if(s.complete){ s.naturalWidth ? s.dispatchEvent(new Event('load')) : s.dispatchEvent(new Event('error')); }
