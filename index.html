@@ -295,6 +295,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
   <div class="hero-r" id="gallery">
     <!-- Add up to 3 photos named couple.jpg, couple2.jpg, couple3.jpg next to this file. Missing ones are skipped. -->
     <img class="slide" src="couple.jpg" alt="Fayaz &amp; Alfina">
+    <img class="slide" src="couple-art.webp" alt="Fayaz &amp; Alfina">
     <img class="slide" src="couple2.jpg" alt="Fayaz &amp; Alfina">
     <img class="slide" src="couple3.jpg" alt="Fayaz &amp; Alfina">
     <img class="logo" src="logo.svg" alt="" onerror="this.remove()">
@@ -588,7 +589,7 @@ footer a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(20
     cur=0; restart();
   }
   function show(i){ slides[cur].classList.remove('on'); if(dots.children[cur])dots.children[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on'); if(dots.children[cur])dots.children[cur].classList.add('on'); }
-  function restart(){ clearInterval(timer); if(slides.length>1) timer=setInterval(function(){show((cur+1)%slides.length)},4500); }
+  function restart(){ clearInterval(timer); if(slides.length>1) timer=setInterval(function(){show((cur+1)%slides.length)},5000); }
   var pending=slides.length;
   slides.forEach(function(s){
     function done(){ if(--pending===0) build(); }
